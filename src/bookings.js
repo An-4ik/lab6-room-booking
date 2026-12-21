@@ -41,7 +41,7 @@ export function validateBooking(input) {
 
 export function openBookings(filename) {
   const db = new DatabaseSync(filename, { timeout: 5000 });
-  db.exec( `
+  db.exec(`
     CREATE TABLE IF NOT EXISTS bookings (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       room TEXT NOT NULL,

@@ -58,7 +58,8 @@ jobs:
             -t "$image:latest" -t "$image:$GITHUB_SHA" .
           docker run -d --name booking -p 127.0.0.1:3000:3000 "$image:latest"
           trap 'docker logs booking && docker rm -f booking' EXIT
-          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:3000/health | grep -F '"status":"ok"'
+          curl -fsS --retry 10 --retry-all-errors --retry-delay 1 --max-time 3 \
+            http://127.0.0.1:3000/health | grep -F '"status":"ok"'
       - name: Push to GitHub Container Registry
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
