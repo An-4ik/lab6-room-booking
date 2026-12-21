@@ -1,0 +1,16 @@
+{
+  "name": "lab6-room-booking",
+  "version": "1.0.0",
+  "private": true,
+  "description": "REST API для бронирования аудиторий",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-include=src/*.js"
+  },
+  "devDependencies": {
+    "@apidevtools/swagger-parser": "13.1.0"
+  }
+}

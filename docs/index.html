@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Бронирование аудиторий · Документация API</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.36.0/swagger-ui.css"
+    integrity="sha384-z/AtSaOHGn5MJ5auAHXUypohywlIWLBZo1jeGmhdpVIbCnFhxAH92cwdV41oyINc" crossorigin="anonymous">
+  <style>
+    body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #162e3e; }
+    header { background: #123647; color: white; }
+    nav, aside, #swagger-ui { max-width: 1080px; margin: auto; }
+    nav { padding: 18px 24px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    nav strong { letter-spacing: .06em; }
+    nav a { color: #9ce8da; }
+    aside { padding: 18px 24px; box-sizing: border-box; background: #ecf8f6; }
+    .swagger-ui .info { margin: 28px 0; }
+    .swagger-ui .info .title { font-size: clamp(24px, 5vw, 36px); }
+  </style>
+</head>
+<body>
+  <header>
+    <nav><strong>ROOM BOOKING API</strong><a href="./openapi.json">Спецификация OpenAPI ↓</a></nav>
+  </header>
+  <aside id="hint">Для отправки запросов запустите приложение и откройте его по адресу
+    <a href="http://127.0.0.1:3000/">127.0.0.1:3000</a>. На GitHub Pages доступно описание API.</aside>
+  <main id="swagger-ui"></main>
+  <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.36.0/swagger-ui-bundle.js"
+    integrity="sha384-fUpRgC19yPykTqzdrUbdAg8NTiu16NEKf9U12J+IJWCg8/1mEI8f2+PEIz60Wyd+" crossorigin="anonymous"></script>
+  <script>
+    async function showDocs() {
+      const response = await fetch('./openapi.json');
+      if (!response.ok) throw new Error('OpenAPI unavailable');
+      const spec = await response.json();
+      const interactive = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+      if (interactive) {
+        spec.servers[0].url = location.origin;
+        document.getElementById('hint').textContent =
+          'Раскройте POST /bookings, нажмите Try it out и Execute. Повторите запрос, чтобы увидеть ошибку 409.';
+      }
+      SwaggerUIBundle({
+        spec, dom_id: '#swagger-ui', deepLinking: true, validatorUrl: null,
+        supportedSubmitMethods: interactive ? ['get', 'post', 'delete'] : []
+      });
+    }
+    showDocs().catch(() => {
+      document.getElementById('hint').textContent =
+        'Не удалось загрузить Swagger UI. Проверьте подключение к сети или откройте спецификацию по ссылке выше.';
+    });
+  </script>
+</body>
+</html>
