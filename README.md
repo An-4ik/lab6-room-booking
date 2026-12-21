@@ -72,4 +72,4 @@ npm run coverage
 - [Publish](.github/workflows/publish.yml) после push в `main` повторяет тесты. Затем параллельно публикует каталог `docs/` в GitHub Pages и собирает образ, запускает контейнер и проверяет `/health`. При успехе образ получает два тега в GHCR — `latest` и SHA коммита.
 - Источник Pages в настройках репозитория — **GitHub Actions**. Для публикации используется временный `GITHUB_TOKEN`. Видимость пакета в GHCR настраивается отдельно в **Package settings → Change visibility → Public**.
 
-Код, сценарии тестирования, спецификация OpenAPI и страница Swagger UI подготовлены с помощью ChatGPT (Codex).
+
